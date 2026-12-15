@@ -45,7 +45,9 @@ When alignment `s` mismatches at pattern index `j` (`P[j] != T[s + j]`), two ind
 
 Taking the maximum of the two values gives a safe shift that never misses a valid occurrence:
 
-$$s \leftarrow s + \max\big(\text{shift}[j + 1],\; j - \text{last.get}(T[s + j], -1)\big)$$
+$$
+s \leftarrow s + \max(\text{shift}[j + 1], j - \text{last.get}(T[s + j], -1))
+$$
 
 When a full match occurs (`j < 0`), we append `s` to the output list and advance by `shift[0]`. By construction, `shift[0]` equals the smallest period of `P`, so overlapping matches are preserved without sliding back to `s + 1` unnecessarily.
 
@@ -146,7 +148,7 @@ Because `ACAC` has smallest period 2, `shift[0]` moves `s` from 0 directly to 2 
 For a text of length $n$, pattern of length $m > 0$, and $z$ matches:
 
 - Preprocessing takes $O(m)$ time and $O(m)$ space (`last`, `shift`, and `border`).
-- Search time is sublinear on typical DNA inputs because the average shift $\bar{\Delta}$ is larger than 1, but the conservative worst-case bound for this implementation is $O(nm)$. Searching `A`*32 in `A`*70,000 actually performs $(n - m + 1) \cdot m$ comparisons, so claiming $O(n)$ worst-case time would be wrong without the Galil rule.
+- Search time is sublinear on typical DNA inputs because the average shift $\bar{\Delta}$ is larger than 1, but the conservative worst-case bound for this implementation is $O(nm)$. Searching `"A" * 32` in `"A" * 70000` actually performs $(n - m + 1) \cdot m$ comparisons, so claiming $O(n)$ worst-case time would be wrong without the Galil rule.
 - Auxiliary space is $O(m + z)$, excluding the input strings themselves.
 
 The module exposes `search_text(text, pattern)` for timed runs, `search_text_counted(text, pattern)` returning a `SearchResult(positions, preprocessing_comparisons, search_comparisons, alignments, total_shift)` dataclass for telemetry, and file-based wrappers `boyer_moore(pattern, txt_file)` and `boyer_moore_counted(pattern, txt_file)` (also callable from the CLI).
@@ -202,10 +204,10 @@ Runtime scales almost linearly with $n$ for all three algorithms, but Boyer–Mo
 Experiment 2 holds DNA length fixed at 1,000,000 bases and varies pattern length across nine values from 4 to 1,000 bases.
 
 ![Experiment 2: Sublinear shift and comparisons per base](figures/boyer_moore/bm_exp2_sublinear_shift.svg)
-*Figure 2. Left: average shift distance per alignment as pattern length increases. Right: search-stage character comparisons divided by text length ($n = 1{,}000{,}000$). Both datasets remain well below 1.0 comparison per text character.*
+*Figure 2. Left: average shift distance per alignment as pattern length increases. Right: search-stage character comparisons divided by text length (n = 1,000,000). Both datasets remain well below 1.0 comparison per text character.*
 
 ![Team comparison: Runtime by pattern length](figures/team/experiment2_time.png)
-*Figure 3. Team three-algorithm runtime comparison by pattern length ($n = 1{,}000{,}000$) from the November 4 benchmark [6].*
+*Figure 3. Team three-algorithm runtime comparison by pattern length (n = 1,000,000) from the November 4 benchmark [6].*
 
 | Source | Pattern `m` | Naive (ms) | KMP (ms) | Boyer–Moore (ms) | BM search cmp | Cmp / base | Prep cmp | Alignments | Mean shift |
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -236,13 +238,13 @@ Second, at $m = 4$ on *E. coli*, KMP finished slightly ahead of Boyer–Moore (4
 Experiment 3 tests synthetic texts of `A`, `AC`, and `ACGT` repeats (up to 70,000 bases, $m = 32$) under three pattern types: mismatch at the last character, mismatch at the first character, and repeated full matches.
 
 ![Experiment 3: Repetitive DNA period scaling and alignment overhead](figures/boyer_moore/bm_exp3_repetitive_periods.svg)
-*Figure 4. Left: repeated full-match runtimes across periods $p \in \{1, 2, 4\}$ (`A`, `AC`, `ACGT`), comparing Boyer–Moore without the Galil rule against KMP. Right: end mismatch vs. start mismatch on 70,000 repeated `A` bases. Both make ~70,000 comparisons, yet end mismatch takes 3.24× longer.*
+*Figure 4. Left: repeated full-match runtimes across periods `p ∈ {1, 2, 4}` (`A`, `AC`, `ACGT`), comparing Boyer–Moore without the Galil rule against KMP. Right: end mismatch vs. start mismatch on 70,000 repeated `A` bases. Both make ~70,000 comparisons, yet end mismatch takes 3.24× longer.*
 
 | Repeat unit (`p = shift[0]`) | Condition | Matches | Naive (ms) | KMP (ms) | Boyer–Moore (ms) | BM search cmp | Alignments | Mean shift |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
-| `A` (`p = 1`) | End mismatch (`A`*31 + mismatch) | 0 | 60.800 | **4.619** | 6.431 | 69,969 | 69,969 | 1.00 |
-| `A` (`p = 1`) | Start mismatch (mismatch + `A`*31) | 0 | 2.325 | **1.944** | 1.985 | 69,984 | 2,187 | 32.00 |
-| `A` (`p = 1`) | Repeated full matches (`A`*32) | 69,969 | 62.740 | **3.735** | 62.030 | 2,239,008 | 69,969 | 1.00 |
+| `A` (`p = 1`) | End mismatch (`A`×31 + mismatch) | 0 | 60.800 | **4.619** | 6.431 | 69,969 | 69,969 | 1.00 |
+| `A` (`p = 1`) | Start mismatch (mismatch + `A`×31) | 0 | 2.325 | **1.944** | 1.985 | 69,984 | 2,187 | 32.00 |
+| `A` (`p = 1`) | Repeated full matches (`A`×32) | 69,969 | 62.740 | **3.735** | 62.030 | 2,239,008 | 69,969 | 1.00 |
 | `AC` (`p = 2`) | End mismatch | 0 | 33.624 | 3.589 | **3.338** | 34,985 | 34,985 | 2.00 |
 | `AC` (`p = 2`) | Start mismatch | 0 | 2.255 | 2.023 | **1.960** | 69,984 | 2,187 | 32.00 |
 | `AC` (`p = 2`) | Repeated full matches | 34,985 | 32.392 | **2.979** | 31.068 | 1,119,520 | 34,985 | 2.00 |
@@ -254,7 +256,9 @@ Looking at the first two rows (`A` repeats, no matches) reveals something easy t
 
 On repeated full matches, the missing Galil rule shows up directly in the comparison counts. After each match, `boyer_moore.py` shifts by the pattern's smallest period `p = shift[0]` and resets `j = m - 1`, re-checking the `m - p` overlapping characters that were just confirmed. For $n = 70{,}000$ and $m = 32$, the search comparisons match the exact formula:
 
-$$\text{Search comparisons} = m \cdot \left(\left\lfloor \frac{n - m}{p} \right\rfloor + 1\right)$$
+$$
+\text{Search comparisons} = m \cdot \left(\left\lfloor \frac{n - m}{p} \right\rfloor + 1\right)
+$$
 
 - `A` ($p = 1$): $32 \times 69{,}969 = 2{,}239{,}008$ comparisons, 62.030 ms (16.61× slower than KMP's 3.735 ms)
 - `AC` ($p = 2$): $32 \times 34{,}985 = 1{,}119{,}520$ comparisons (half), 31.068 ms (10.43× slower than KMP)
@@ -267,7 +271,7 @@ Adding Galil's rule [2] (remembering that the leftmost `m - p` characters alread
 ### Memory usage and Python integer allocation
 
 ![Space-time trade-off: peak Python memory vs speedup](figures/boyer_moore/bm_memory_tradeoff.svg)
-*Figure 5. Left: mean peak traced Python allocations (`tracemalloc`, KiB) on 1,000,000-base random DNA for $m = 8 \dots 1{,}000$ ($m = 4$ is omitted from the curve because ~3,887 output positions push all three algorithms to ~154 KiB). Right: runtime speedup over Naive across all nine pattern lengths.*
+*Figure 5. Left: mean peak traced Python allocations (`tracemalloc`, KiB) on 1,000,000-base random DNA for m = 8 to 1,000 (m = 4 is omitted from the curve because ~3,887 output positions push all three algorithms to ~154 KiB). Right: runtime speedup over Naive across all nine pattern lengths.*
 
 | Pattern `m` (Random DNA, `n = 1M`) | Avg matches | Naive peak (KiB) | KMP peak (KiB) | Boyer–Moore peak (KiB) | BM / KMP ratio | BM speedup vs. Naive |
 |--:|--:|--:|--:|--:|--:|--:|
@@ -288,7 +292,7 @@ Between `m = 256` and `m = 512`, however, Boyer–Moore's traced allocation jump
 | Situation | Better choice from these tests | Reasoning |
 |:--|:--|:--|
 | Random or genomic DNA with medium/long patterns (`m >= 8`) | Boyer–Moore | Skipping alignments cut comparisons by up to 12.9× and runtime by 2.5×–5.1× over Naive, while keeping auxiliary memory under 48 KiB. |
-| Highly repetitive DNA with dense overlapping full matches | KMP (or Boyer–Moore with Galil rule) | Without the Galil rule, Boyer–Moore degrades to $O(nm)$ (`62.030 ms` vs. KMP's `3.735 ms` on `A`*70,000). |
+| Highly repetitive DNA with dense overlapping full matches | KMP (or Boyer–Moore with Galil rule) | Without the Galil rule, Boyer–Moore degrades to $O(nm)$ (`62.030 ms` vs. KMP's `3.735 ms` on `A`×70,000). |
 | Very short patterns (`m <= 4`) in Python | KMP or benchmark on target data | Small shifts (`2.76` bases on *E. coli*) do not pay back Boyer–Moore's per-shift dictionary and loop overhead. |
 | Reference oracle or minimal-code baseline | Naive | No preprocessing structures (`< 0.3 KiB` overhead when matches are sparse), easy to audit for correctness. |
 
