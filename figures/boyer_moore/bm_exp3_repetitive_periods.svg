@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460" role="img" aria-label="Experiment 3: Repetitive DNA — Period Scaling &amp; Alignment Overhead (n = 70,000, m = 32)">
+  <rect width="980" height="460" fill="#FFFFFF" rx="10"/>
+  <rect x="1" y="1" width="978" height="458" fill="none" stroke="#E5E7EB" stroke-width="1" rx="10"/>
+  <text x="36" y="40" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" fill="#143A35">Experiment 3: Repetitive DNA — Period Scaling &amp; Alignment Overhead (n = 70,000, m = 32)</text>
+  <text x="36" y="62" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#4B5563">Without the Galil rule, repeated full matches scale as m * (n - m + 1) / p; end- vs. start-mismatch exposes 32x alignment overhead</text>
+  <text x="277.0" y="98.0" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#143A35">Repeated Full Matches: Boyer-Moore vs. KMP</text>
+  <rect x="82.0" y="112.0" width="390.0" height="240.0" fill="#FAFBF9" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="82.0" y1="352.0" x2="472.0" y2="352.0" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72.0" y="356.0" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">0</text>
+  <line x1="82.0" y1="317.7" x2="472.0" y2="317.7" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72.0" y="321.7" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">10</text>
+  <line x1="82.0" y1="283.4" x2="472.0" y2="283.4" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72.0" y="287.4" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">20</text>
+  <line x1="82.0" y1="249.1" x2="472.0" y2="249.1" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72.0" y="253.1" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">30</text>
+  <line x1="82.0" y1="214.9" x2="472.0" y2="214.9" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72.0" y="218.9" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">40</text>
+  <line x1="82.0" y1="180.6" x2="472.0" y2="180.6" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72.0" y="184.6" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">50</text>
+  <line x1="82.0" y1="146.3" x2="472.0" y2="146.3" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72.0" y="150.3" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">60</text>
+  <line x1="82.0" y1="112.0" x2="472.0" y2="112.0" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="72.0" y="116.0" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">70</text>
+  <line x1="82.0" y1="352.0" x2="472.0" y2="352.0" stroke="#9CA3AF" stroke-width="1.2"/>
+  <line x1="82.0" y1="112.0" x2="82.0" y2="352.0" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="277.0" y="396.0" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#374151">Repeat unit &amp; pattern period p = shift[0]</text>
+  <text transform="translate(32.0,232.0) rotate(-90)" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#374151">Mean runtime (ms)</text>
+  <rect x="115.0" y="139.3" width="38" height="212.7" fill="#C97A1B" rx="3"/>
+  <text x="134.0" y="133.3" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#C97A1B">62.0</text>
+  <text x="134.0" y="120.3" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#4B5563">(2.24M cmp)</text>
+  <rect x="161.0" y="339.2" width="38" height="12.8" fill="#1D6F8A" rx="3"/>
+  <text x="180.0" y="333.2" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#1D6F8A">3.74</text>
+  <text x="157.0" y="372.0" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#374151">A (p=1)</text>
+  <rect x="235.0" y="245.5" width="38" height="106.5" fill="#C97A1B" rx="3"/>
+  <text x="254.0" y="239.5" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#C97A1B">31.1</text>
+  <text x="254.0" y="226.5" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#4B5563">(1.12M cmp)</text>
+  <rect x="281.0" y="341.8" width="38" height="10.2" fill="#1D6F8A" rx="3"/>
+  <text x="300.0" y="335.8" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#1D6F8A">2.98</text>
+  <text x="277.0" y="372.0" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#374151">AC (p=2)</text>
+  <rect x="355.0" y="300.8" width="38" height="51.2" fill="#C97A1B" rx="3"/>
+  <text x="374.0" y="294.8" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#C97A1B">14.9</text>
+  <text x="374.0" y="281.8" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="9.5" fill="#4B5563">(0.56M cmp)</text>
+  <rect x="401.0" y="341.4" width="38" height="10.6" fill="#1D6F8A" rx="3"/>
+  <text x="420.0" y="335.4" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#1D6F8A">3.08</text>
+  <text x="397.0" y="372.0" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#374151">ACGT (p=4)</text>
+  <text x="750.0" y="98.0" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#143A35">Comparison Count != Runtime (Both ~70k Comparisons)</text>
+  <rect x="555.0" y="112.0" width="390.0" height="240.0" fill="#FAFBF9" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="555.0" y1="352.0" x2="945.0" y2="352.0" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="545.0" y="356.0" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">0</text>
+  <line x1="555.0" y1="292.0" x2="945.0" y2="292.0" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="545.0" y="296.0" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">2</text>
+  <line x1="555.0" y1="232.0" x2="945.0" y2="232.0" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="545.0" y="236.0" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">4</text>
+  <line x1="555.0" y1="172.0" x2="945.0" y2="172.0" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="545.0" y="176.0" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">6</text>
+  <line x1="555.0" y1="112.0" x2="945.0" y2="112.0" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="545.0" y="116.0" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#374151">8</text>
+  <line x1="555.0" y1="352.0" x2="945.0" y2="352.0" stroke="#9CA3AF" stroke-width="1.2"/>
+  <line x1="555.0" y1="112.0" x2="555.0" y2="352.0" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="750.0" y="396.0" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#374151">Mismatch condition on 70,000 repeated A&#x27;s</text>
+  <text transform="translate(505.0,232.0) rotate(-90)" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#374151">Boyer-Moore runtime (ms)</text>
+  <rect x="626.0" y="159.1" width="78" height="192.9" fill="#C97A1B" rx="4"/>
+  <text x="665.0" y="151.1" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#C97A1B">6.431 ms</text>
+  <text x="665.0" y="181.1" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">69,969 cmp</text>
+  <text x="665.0" y="195.1" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#FFFFFF">69,969 aligns</text>
+  <text x="665.0" y="209.1" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#FFFFFF">shift = 1</text>
+  <text x="665.0" y="370.0" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#374151">End mismatch</text>
+  <text x="665.0" y="385.0" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#4B5563">(A*31 + mismatch)</text>
+  <rect x="796.0" y="292.5" width="78" height="59.5" fill="#0F766E" rx="4"/>
+  <text x="835.0" y="284.5" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F766E">1.985 ms</text>
+  <text x="835.0" y="267.5" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#374151">69,984 cmp</text>
+  <text x="835.0" y="281.5" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#374151">2,187 aligns</text>
+  <text x="835.0" y="295.5" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#374151">shift = 32</text>
+  <text x="835.0" y="370.0" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#374151">Start mismatch</text>
+  <text x="835.0" y="385.0" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#4B5563">(mismatch + A*31)</text>
+  <rect x="743.0" y="126.0" width="188" height="44" fill="#FEF3C7" stroke="#D97706" stroke-width="1" rx="6"/>
+  <text x="837.0" y="144.0" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#92400E">3.24x slower despite ~equal cmp</text>
+  <text x="837.0" y="160.0" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#92400E">32x more alignments &amp; shift lookups</text>
+  <rect x="185" y="422" width="14" height="12" fill="#C97A1B" rx="2"/>
+  <text x="205" y="432" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">Boyer-Moore (no Galil rule)</text>
+  <rect x="430" y="422" width="14" height="12" fill="#1D6F8A" rx="2"/>
+  <text x="450" y="432" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">KMP (linear O(n+m))</text>
+  <rect x="640" y="422" width="14" height="12" fill="#0F766E" rx="2"/>
+  <text x="660" y="432" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#374151">Boyer-Moore (32-base jump)</text>
+</svg>
